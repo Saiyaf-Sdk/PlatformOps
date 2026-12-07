@@ -96,7 +96,7 @@ export default function Signup() {
           <h1 className="font-display text-[clamp(3.3rem,8vw,7.4rem)] font-extrabold leading-[0.9]">
             <RevealWords
               delay={D + 0.1}
-              parts={[{ t: 'ship' }, { t: 'FASTER.', className: 'grad' }, 'br', { t: 'Calm', className: 'thin' }, { t: 'better.' }]}
+              parts={[{ t: 'ship' }, { t: 'FASTER.', className: 'grad' }, 'br', { t: 'Loop', className: 'thin' }, { t: 'better.' }]}
             />
           </h1>
 
