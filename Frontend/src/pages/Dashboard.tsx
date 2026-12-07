@@ -46,7 +46,7 @@ export default function Dashboard() {
           <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[0.98]">
             <RevealWords
               delay={0.08}
-              parts={[{ t: `good ${greeting()},` }, { t: `${first}.`, className: 'grad' }, 'br',
+              parts={[{ t: `Hello ${greeting()},` }, { t: `${first}.`, className: 'grad' }, 'br',
                 { t: 'lines are', className: 'thin' },
                 { t: k && k.openIncidents > 0 ? 'mostly clear.' : 'all clear.', className: 'text-fg-2' }]}
             />
