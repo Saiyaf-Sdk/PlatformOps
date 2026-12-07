@@ -1,6 +1,7 @@
 resource "aws_ecs_task_definition" "backend" {
   family                   = "platformops-backend"
   requires_compatibilities = ["FARGATE"]
+  skip_destroy             = true
   network_mode             = "awsvpc"
 
   cpu    = "512"
@@ -16,7 +17,7 @@ resource "aws_ecs_task_definition" "backend" {
   container_definitions = jsonencode([
     {
       name      = "backend"
-      image     = "962465354377.dkr.ecr.ap-southeast-2.amazonaws.com/platformops-backend:d2ef6e8"
+      image     = "${aws_ecr_repository.backend.repository_url}:${var.deployment_image_tag}"
       essential = true
 
       portMappings = [

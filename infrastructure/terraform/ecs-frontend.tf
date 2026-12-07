@@ -1,6 +1,7 @@
 resource "aws_ecs_task_definition" "frontend" {
   family                   = "platformops-frontend"
   requires_compatibilities = ["FARGATE"]
+  skip_destroy             = true
   network_mode             = "awsvpc"
 
   cpu    = "256"
@@ -16,7 +17,7 @@ resource "aws_ecs_task_definition" "frontend" {
   container_definitions = jsonencode([
     {
       name      = "frontend"
-      image     = "${aws_ecr_repository.frontend.repository_url}:d2ef6e8"
+      image     = "${aws_ecr_repository.frontend.repository_url}:${var.deployment_image_tag}"
       essential = true
 
       portMappings = [
