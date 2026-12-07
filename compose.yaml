@@ -41,6 +41,12 @@ services:
     build:
       context: ./Backend
       dockerfile: Dockerfile
+      args:
+        # Optional outbound proxy for image builds (set HTTP_PROXY / HTTPS_PROXY in .env; empty = direct)
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        http_proxy: ${HTTP_PROXY:-}
+        https_proxy: ${HTTPS_PROXY:-}
     image: platformops-backend:latest
     container_name: platformops-backend
     restart: unless-stopped
@@ -87,6 +93,11 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_URL: /api/v1
+        # Optional outbound proxy for image builds (set HTTP_PROXY / HTTPS_PROXY in .env; empty = direct)
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+        http_proxy: ${HTTP_PROXY:-}
+        https_proxy: ${HTTPS_PROXY:-}
     image: platformops-frontend:latest
     container_name: platformops-frontend
     restart: unless-stopped
