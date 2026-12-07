@@ -4,10 +4,13 @@ pipeline {
 parameters {
         booleanParam(
             name: 'DEPLOY_TO_CLOUD',
-            defaultValue: false,
+            defaultValue: true,
             description: 'Deploy to AWS ECS after CI passes'
         )
     }
+triggers {
+    pollSCM('* * * * *')
+}
 
     options {
         timestamps()
