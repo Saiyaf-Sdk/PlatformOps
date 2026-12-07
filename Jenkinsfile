@@ -167,6 +167,43 @@ JAVA_HOME = '/home/user/.local/platformops-jdk21'
             }
         }
 
+        stage('Publish to Docker Hub') {
+            when {
+                expression { return params.DEPLOY_TO_CLOUD }
+            }
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        set -eu
+
+                        TAG=$(cat "$HOME/.platformops-image-tag")
+                        ECR="962465354377.dkr.ecr.ap-southeast-2.amazonaws.com"
+
+                        printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+
+                        trap 'docker logout >/dev/null 2>&1 || true' EXIT
+
+                        docker tag "$ECR/platformops-frontend:$TAG" "$DOCKERHUB_USER/platformops-frontend:$TAG"
+
+                        docker tag "$ECR/platformops-backend:$TAG" "$DOCKERHUB_USER/platformops-backend:$TAG"
+
+                        docker push "$DOCKERHUB_USER/platformops-frontend:$TAG"
+
+                        docker push "$DOCKERHUB_USER/platformops-backend:$TAG"
+
+                        echo "PlatformOps images published to Docker Hub successfully."
+                    '''
+                }
+            }
+        }
+
     }
 
     post {
